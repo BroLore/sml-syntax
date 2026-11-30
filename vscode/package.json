@@ -1,0 +1,62 @@
+{
+  "name": "sml-syntax",
+  "displayName": "Standard ML Syntax",
+  "description": "Syntax highlighting for Standard ML (SML '97)",
+  "version": "0.1.0",
+  "publisher": "brolore",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BroLore/sml-syntax.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/BroLore/sml-syntax/issues"
+  },
+  "homepage": "https://github.com/BroLore/sml-syntax#readme",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "files": [
+    "syntaxes",
+    "language-configuration.json",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "sml",
+    "standard ml",
+    "smlnj",
+    "mlton",
+    "syntax"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sml",
+        "aliases": [
+          "Standard ML",
+          "SML",
+          "sml"
+        ],
+        "extensions": [
+          ".sml",
+          ".sig",
+          ".fun"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sml",
+        "scopeName": "source.sml",
+        "path": "./syntaxes/sml.tmLanguage.json"
+      }
+    ]
+  }
+}

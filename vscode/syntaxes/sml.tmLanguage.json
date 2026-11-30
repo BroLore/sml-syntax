@@ -1,0 +1,258 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Standard ML",
+  "scopeName": "source.sml",
+  "fileTypes": ["sml", "sig", "fun"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#characters" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#numbers" },
+    { "include": "#module-access" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#type-variables" },
+    { "include": "#record-selector" },
+    { "include": "#constructors" },
+    { "include": "#wildcard" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.sml",
+          "begin": "\\(\\*",
+          "end": "\\*\\)",
+          "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.sml" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.comment.end.sml" } },
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "name": "keyword.other.todo.sml",
+              "match": "(?<![A-Za-z0-9_'])(?:TODO|FIXME|XXX|NOTE)(?![A-Za-z0-9_'])"
+            }
+          ]
+        }
+      ]
+    },
+
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.sml",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.sml" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.sml" } },
+          "patterns": [{ "include": "#string-escapes" }]
+        }
+      ]
+    },
+
+    "characters": {
+      "patterns": [
+        {
+          "name": "constant.character.sml",
+          "begin": "#\"",
+          "end": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.character.begin.sml" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.character.end.sml" } },
+          "patterns": [{ "include": "#string-escapes" }]
+        }
+      ]
+    },
+
+    "string-escapes": {
+      "patterns": [
+        {
+          "comment": "Formatting gap on a single line: \\   \\",
+          "name": "constant.character.escape.gap.sml",
+          "match": "\\\\\\s+\\\\"
+        },
+        {
+          "comment": "Formatting gap spanning lines: \\ <newline> ... \\",
+          "name": "constant.character.escape.gap.sml",
+          "begin": "\\\\(?=\\s*$)",
+          "end": "\\\\|(?=\")",
+          "patterns": [
+            { "name": "invalid.illegal.gap.sml", "match": "[^\\s\\\\\"]+" }
+          ]
+        },
+        {
+          "name": "constant.character.escape.sml",
+          "match": "\\\\(?:[abtnvfr\"\\\\]|\\^[@-_]|[0-9]{3}|u[0-9A-Fa-f]{4})"
+        },
+        {
+          "name": "invalid.illegal.escape.sml",
+          "match": "\\\\."
+        }
+      ]
+    },
+
+    "declarations": {
+      "patterns": [
+        {
+          "comment": "fun [tyvarseq] [op] name",
+          "match": "(?<![A-Za-z0-9_'])(fun)\\s+(?:('[A-Za-z0-9_'][A-Za-z0-9_']*|\\(\\s*'[^)]*\\))\\s+)?(?:(op)\\s+)?(?!(?:op|rec)(?![A-Za-z0-9_']))([A-Za-z][A-Za-z0-9_']*)(?![A-Za-z0-9_'])",
+          "captures": {
+            "1": { "name": "storage.type.function.sml" },
+            "2": { "patterns": [{ "include": "#type-variables" }] },
+            "3": { "name": "keyword.other.op.sml" },
+            "4": { "name": "entity.name.function.sml" }
+          }
+        },
+        {
+          "comment": "val [tyvarseq] [rec] [op] name (= | :)",
+          "match": "(?<![A-Za-z0-9_'])(val)\\s+(?:('[A-Za-z0-9_'][A-Za-z0-9_']*|\\(\\s*'[^)]*\\))\\s+)?(?:(rec)\\s+)?(?:(op)\\s+)?(?!(?:op|rec)(?![A-Za-z0-9_']))([A-Za-z][A-Za-z0-9_']*)(?=\\s*[:=](?![!%&$#+\\-/:<=>?@\\\\~`^|*]))",
+          "captures": {
+            "1": { "name": "storage.type.val.sml" },
+            "2": { "patterns": [{ "include": "#type-variables" }] },
+            "3": { "name": "keyword.other.rec.sml" },
+            "4": { "name": "keyword.other.op.sml" },
+            "5": { "name": "entity.name.variable.sml" }
+          }
+        },
+        {
+          "comment": "type / datatype / eqtype / abstype / withtype [tyvarseq] name",
+          "match": "(?<![A-Za-z0-9_'])(type|datatype|eqtype|abstype|withtype)\\s+(?:('[A-Za-z0-9_'][A-Za-z0-9_']*|\\(\\s*'[^)]*\\))\\s+)?([A-Za-z][A-Za-z0-9_']*)(?![A-Za-z0-9_'.])",
+          "captures": {
+            "1": { "name": "storage.type.sml" },
+            "2": { "patterns": [{ "include": "#type-variables" }] },
+            "3": { "name": "entity.name.type.sml" }
+          }
+        },
+        {
+          "comment": "structure / signature / functor name",
+          "match": "(?<![A-Za-z0-9_'])(structure|signature|functor)\\s+([A-Za-z][A-Za-z0-9_']*)(?![A-Za-z0-9_'])",
+          "captures": {
+            "1": { "name": "storage.type.module.sml" },
+            "2": { "name": "entity.name.namespace.sml" }
+          }
+        },
+        {
+          "comment": "exception [op] Name",
+          "match": "(?<![A-Za-z0-9_'])(exception)\\s+(?:(op)\\s+)?(?!op(?![A-Za-z0-9_']))([A-Za-z][A-Za-z0-9_']*)(?![A-Za-z0-9_'])",
+          "captures": {
+            "1": { "name": "storage.type.exception.sml" },
+            "2": { "name": "keyword.other.op.sml" },
+            "3": { "name": "entity.name.type.exception.sml" }
+          }
+        }
+      ]
+    },
+
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.sml",
+          "match": "(?<![A-Za-z0-9_'])(?:if|then|else|case|of|raise|handle|while|do)(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "storage.type.sml",
+          "match": "(?<![A-Za-z0-9_'])(?:val|fun|type|datatype|abstype|eqtype|withtype|exception|structure|signature|functor)(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "keyword.operator.word.sml",
+          "match": "(?<![A-Za-z0-9_'])(?:andalso|orelse|div|mod|o)(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "keyword.other.sml",
+          "match": "(?<![A-Za-z0-9_'])(?:and|as|end|fn|in|include|infix|infixr|let|local|nonfix|op|open|rec|sharing|sig|struct|where|with)(?![A-Za-z0-9_'])"
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.word.hex.sml",
+          "match": "(?<![A-Za-z0-9_'])0wx[0-9A-Fa-f]+(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "constant.numeric.word.sml",
+          "match": "(?<![A-Za-z0-9_'])0w[0-9]+(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "constant.numeric.integer.hex.sml",
+          "match": "(?<![A-Za-z0-9_'])~?0x[0-9A-Fa-f]+(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "constant.numeric.float.sml",
+          "match": "(?<![A-Za-z0-9_'])~?[0-9]+(?:\\.[0-9]+(?:[eE]~?[0-9]+)?|[eE]~?[0-9]+)(?![A-Za-z0-9_'])"
+        },
+        {
+          "name": "constant.numeric.integer.sml",
+          "match": "(?<![A-Za-z0-9_'])~?[0-9]+(?![A-Za-z0-9_'])"
+        }
+      ]
+    },
+
+    "module-access": {
+      "comment": "The Structure in Structure.name",
+      "match": "(?<![A-Za-z0-9_'])([A-Za-z][A-Za-z0-9_']*)(\\.)(?=[A-Za-z!%&$#+\\-/:<=>?@\\\\~`^|*])",
+      "captures": {
+        "1": { "name": "entity.name.namespace.sml" },
+        "2": { "name": "punctuation.accessor.sml" }
+      }
+    },
+
+    "types": {
+      "name": "support.type.sml",
+      "match": "(?<![A-Za-z0-9_'])(?:int|real|string|char|bool|unit|list|option|ref|exn|word|array|vector|order|substring)(?![A-Za-z0-9_'])"
+    },
+
+    "constants": {
+      "name": "constant.language.sml",
+      "match": "(?<![A-Za-z0-9_'])(?:true|false|nil|NONE|SOME|LESS|EQUAL|GREATER)(?![A-Za-z0-9_'])"
+    },
+
+    "type-variables": {
+      "name": "variable.parameter.type.sml",
+      "match": "(?<![A-Za-z0-9_'])'[A-Za-z0-9_'][A-Za-z0-9_']*"
+    },
+
+    "record-selector": {
+      "match": "(#)\\s*([A-Za-z][A-Za-z0-9_']*|[1-9][0-9]*)(?![A-Za-z0-9_'])",
+      "captures": {
+        "1": { "name": "keyword.operator.record-selector.sml" },
+        "2": { "name": "variable.other.member.sml" }
+      }
+    },
+
+    "constructors": {
+      "comment": "By convention, capitalised identifiers are datatype/exception constructors",
+      "name": "variable.other.enummember.sml",
+      "match": "(?<![A-Za-z0-9_'])[A-Z][A-Za-z0-9_']*(?![A-Za-z0-9_'])"
+    },
+
+    "wildcard": {
+      "name": "variable.language.wildcard.sml",
+      "match": "(?<![A-Za-z0-9_'])_(?![A-Za-z0-9_'])"
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.sml",
+          "match": "(?:=>|->|:>)(?![!%&$#+\\-/:<=>?@\\\\~`^|*])"
+        },
+        {
+          "name": "keyword.operator.sml",
+          "match": "[!%&$#+\\-/:<=>?@\\\\~`^|*]+"
+        }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.separator.ellipsis.sml", "match": "\\.\\.\\." },
+        { "name": "punctuation.separator.comma.sml", "match": "," },
+        { "name": "punctuation.separator.semicolon.sml", "match": ";" }
+      ]
+    }
+  }
+}
