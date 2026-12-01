@@ -3,7 +3,7 @@
   "displayName": "Standard ML Syntax",
   "description": "Syntax highlighting for Standard ML (SML '97)",
   "version": "0.1.0",
-  "publisher": "brolore",
+  "publisher": "BroLore",
   "license": "MIT",
   "repository": {
     "type": "git",

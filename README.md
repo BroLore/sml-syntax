@@ -46,10 +46,10 @@ stay active (comments, `gc`, matchit, indentation). Check it's active with
 
 ## VS Code
 
-Install **Standard ML Syntax** (`brolore.sml-syntax`) from the Marketplace:
+Install **Standard ML Syntax** (`BroLore.sml-syntax`) from the Marketplace:
 
 ```bash
-code --install-extension brolore.sml-syntax
+code --install-extension BroLore.sml-syntax
 ```
 
 Or build it from source:
